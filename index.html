@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Titan Logic Battle | 2026 Edition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ЗВУКОВОЕ ЯДРО -->
+    <audio id="bg-music" loop><source src="www.soundhelix.com" type="audio/mpeg"></audio>
+    <audio id="hit-sound"><source src="actions.google.com" type="application/ogg"></audio>
+
+    <div id="transition-overlay"></div>
+    <div id="lose-screen">ТЫ ПРОИГРАЛ!</div>
+
+    <div class="battle-arena">
+        <header>
+            <h1 class="rgb-text">TITAN LOGIC CORE</h1>
+            <div class="stats">
+                <span>УРОВЕНЬ: <b id="lvl">1</b></span> | 
+                <span>IQ: <b id="iq-points">100</b></span>
+            </div>
+            <div class="mode-container">
+                <button id="mode-btn" class="mode-selector-btn mode-easy" onclick="nextMode()">РЕЖИМ: ЛЕГКИЙ</button>
+                <div id="extreme-lock">⚠️ EXTREME UNLOCKED ⚠️</div>
+            </div>
+        </header>
+
+        <div class="visual-battle">
+            <div class="titan npc">
+                <div class="hp-bar"><div id="npc-hp"></div></div>
+                <img id="npc-image" src="img.icons8.com" alt="NPC">
+                <p>Кронос (NPC)</p>
+            </div>
+            <div class="vs">VS</div>
+            <div class="titan player">
+                <div class="hp-bar"><div id="player-hp"></div></div>
+                <img id="player-image" src="img.icons8.com" alt="Player">
+                <p>Алияр (Player)</p>
+            </div>
+        </div>
+
+        <div class="dialog-box">
+            <p id="status-message">Инициализация...</p>
+            <div id="question">Загрузка...</div>
+            <div class="input-area">
+                <input type="text" id="answer-input" placeholder="Ваш ответ..." autocomplete="off">
+                <button onclick="checkAnswer()">УДАРИТЬ</button>
+            </div>
+            <button class="reset-btn" onclick="resetGame()">СБРОСИТЬ ПРОГРЕСС</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
